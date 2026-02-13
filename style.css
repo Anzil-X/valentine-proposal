@@ -1,0 +1,408 @@
+*, *::before, *::after {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+body {
+font-family: "Roboto", serif;
+}
+
+/* ================= INDEX PAGE ================= */
+
+.proposal-page {
+background: linear-gradient(-45deg,#ff2e78,#ff6fa5,#ff9ecf,#ff4e8a);
+background-size: 400% 400%;
+animation: gradientShift 10s ease infinite;
+height: 100vh;
+overflow: hidden;
+color: white;
+}
+
+@keyframes gradientShift {
+0% { background-position: 0% 50%; }
+50% { background-position: 100% 50%; }
+100% { background-position: 0% 50%; }
+}
+
+.center {
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+text-align: center;
+}
+
+.main-gif {
+width: 180px;
+margin: 20px 0;
+}
+
+.glow-text {
+text-shadow: 0 0 10px white, 0 0 30px #ff2e78;
+}
+
+.btn {
+padding: 12px 25px;
+border: none;
+border-radius: 30px;
+cursor: pointer;
+font-weight: bold;
+margin: 10px;
+transition: 0.3s;
+}
+
+.yes-btn {
+background: white;
+color: #ff2e78;
+}
+
+.no-btn {
+background: black;
+color: white;
+position: relative;
+}
+
+.btn:hover {
+transform: scale(1.1);
+box-shadow: 0 0 20px white;
+}
+
+.floating-hearts span {
+position: absolute;
+bottom: -20px;
+animation: floatUp 6s linear forwards;
+}
+
+@keyframes floatUp {
+0% { transform: translateY(0); opacity: 1; }
+100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* ================= LETTER PAGE ================= */
+
+.letter-page {
+background-color: #FFC6C6;
+height: 100vh;
+}
+
+/* YOUR ORIGINAL ENVELOPE CSS UNCHANGED */
+
+.card-wrapper {
+perspective: 1000px;
+transform: rotate(-90deg);
+}
+
+.card {
+width: 180px;
+height: 280px;
+background-color: #fff;
+border: 1px solid;
+transform-style: preserve-3d;
+will-change: transform;
+transition: transform 250ms;
+box-shadow: inset 5px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.envelope:hover .card {
+transform: rotateY(-15deg);
+transition-delay: 1750ms;
+}
+
+.card-cover {
+position: absolute;
+inset: 0;
+text-align: center;
+outline: 1px solid #000;
+transform-style: preserve-3d;
+transform-origin: left;
+transition: transform 500ms 0ms;
+}
+
+.envelope:hover .card-cover {
+transform: rotateY(-135deg);
+transition-delay: 2250ms;
+}
+
+.card-side {
+position: absolute;
+inset: 0;
+backface-visibility: hidden;
+background-color: #fff;
+display: grid;
+place-items: center;
+}
+
+.card-side-secondary {
+background-color: #fff;
+transform: rotateY(180deg);
+box-shadow: inset -5px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.card-title-secondary {
+font-size: 16px;
+letter-spacing: 3px;
+text-transform: uppercase;
+}
+
+.card-title-main {
+font-family: "Petemoss", serif;
+font-size: 64px;
+font-weight: 400;
+}
+
+.card-body {
+font-family: "Shantell Sans", serif;
+padding: 14px;
+}
+
+.envelope {
+width: 300px;
+height: 200px;
+background-color: #fff;
+display: grid;
+place-content: center;
+cursor: pointer;
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+box-shadow: 0 0 0 1px #000;
+}
+
+.envelope::after {
+content: '';
+position: absolute;
+inset: 0;
+border-top: 75px solid transparent;
+border-right: 150px solid white;
+border-bottom: 125px solid white;
+border-left: 150px solid white;
+}
+
+.envelope:hover .card-wrapper {
+animation: show-card 1000ms 600ms forwards;
+}
+
+.envelope:not(:hover) .card-wrapper {
+animation: hide-card 1000ms forwards;
+}
+
+@keyframes show-card {
+50% { transform: translateY(-75%) rotate(-90deg); z-index: -1; }
+100% { transform: translateY(0) rotate(0deg); z-index: 10; }
+}
+
+@keyframes hide-card {
+0% { z-index: 10; transform: rotate(0deg); }
+50% { transform: translateY(-75%) rotate(-90deg); z-index: -1; }
+100% { transform: translateY(0) rotate(-90deg); }
+}
+
+.game-btn {
+margin-top: 12px;
+padding: 8px 15px;
+border: none;
+background: #ff2e78;
+color: white;
+border-radius: 20px;
+cursor: pointer;
+}
+
+/* ================= GAME PAGE ================= */
+
+.game-page {
+background: linear-gradient(to top, #ff9ecf, #ffc6c6);
+height: 100vh;
+text-align: center;
+padding-top: 40px;
+}
+
+#gameArea {
+position: relative;
+width: 90%;
+height: 60vh;
+margin: 20px auto;
+background: rgba(255,255,255,0.2);
+border-radius: 20px;
+}
+
+.heart {
+position: absolute;
+font-size: 30px;
+cursor: pointer;
+}
+
+/* ===============================
+   WINNER PAGE
+================================= */
+
+.winner-page {
+  height: 100vh;
+  background: radial-gradient(circle at center, #ff6fa5, #ff2e78);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  overflow: hidden;
+  position: relative;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Title */
+.winner-page h1 {
+  font-size: 28px;
+  margin-bottom: 20px;
+  animation: fadeIn 1.5s ease;
+}
+
+/* ===============================
+   GLOWING HEART SHAPE
+================================= */
+
+.glow-heart {
+  position: relative;
+  width: 260px;
+  height: 240px;
+  margin-top: 10px;
+}
+
+/* Heart Shape */
+.glow-heart::before,
+.glow-heart::after {
+  content: "";
+  position: absolute;
+  width: 130px;
+  height: 300px;
+  background: transparent;
+  border: 4px solid white;
+  border-radius: 100px 100px 0 0;
+  box-shadow:
+    0 0 10px #fff,
+    0 0 20px #ff2e78,
+    0 0 40px #ff2e78,
+    0 0 80px #ff2e78;
+  animation: heartGlow 2s infinite alternate;
+}
+
+.glow-heart::before {
+  left: 65px;
+  transform: rotate(-45deg);
+  transform-origin: 0 100%;
+}
+
+.glow-heart::after {
+  left: 0;
+  transform: rotate(45deg);
+  transform-origin: 100% 100%;
+}
+
+@keyframes heartGlow {
+  from { filter: brightness(1); }
+  to { filter: brightness(1.5); }
+}
+
+/* Image inside heart */
+.winner-image {
+  position: absolute;
+  top: 55%;
+  left: 37%;
+  transform: translate(-50%, -50%);
+  width: 180px;
+  border-radius: 20px;
+  z-index: 2;
+
+  box-shadow:
+    0 0 10px #fff,
+    0 0 20px #ff2e78,
+    0 0 40px #ff2e78;
+}
+
+
+
+
+
+/* ===============================
+   TOKEN + GIF SECTION
+================================= */
+
+.reward-section {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.kiss-token {
+  width: 270px;
+  animation: pulseToken 2s infinite alternate;
+}
+
+@keyframes pulseToken {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+
+.reward-gif {
+  width: 150px;
+  border-radius: 15px;
+  animation: floatGif 3s ease-in-out infinite alternate;
+}
+
+@keyframes floatGif {
+  from { transform: translateY(-8px); }
+  to { transform: translateY(8px); }
+}
+
+/* ===============================
+   SURPRISE BUTTON
+================================= */
+
+.surprise-btn {
+  margin-top: 40px;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 30px;
+  background: white;
+  color: #ff2e78;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.surprise-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px white;
+}
+
+/* ===============================
+   FLOATING KISS ANIMATION
+================================= */
+
+.kiss {
+  position: absolute;
+  bottom: -40px;
+  font-size: 18px;
+  pointer-events: none;
+  animation: floatKiss linear forwards;
+}
+
+@keyframes floatKiss {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-120vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Fade In */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
